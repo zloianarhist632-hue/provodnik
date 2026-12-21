@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -35,15 +35,15 @@ class MainActivity : ComponentActivity() {
 /** Временная заглушка — заменим на экран «Разделы» на этапе 3. */
 @Composable
 private fun PlaceholderScreen() {
-    Surface(modifier = Modifier.fillMaxSize()) {
+    // Box растягиваем на весь экран и центрируем содержимое:
+    // телефон, планшет, обе ориентации
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
         Text(
             text = "Проводник — каркас проекта готов",
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.fillMaxSize(),
-            // Центрируем текст по вертикали и горизонтали на любом экране:
-            // телефон, планшет, обе ориентации
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            style = MaterialTheme.typography.headlineSmall
         )
     }
 }
