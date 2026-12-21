@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Стартовая тема: без строки заголовка, цвета задаёт Compose (Material 3) -->
+<resources>
+    <style name="Theme.Provodnik" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Цвет статус-бара скрывает edge-to-edge режим в MainActivity -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
