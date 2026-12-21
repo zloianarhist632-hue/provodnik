@@ -4,18 +4,25 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.provodnik.app.data.Section
+import com.provodnik.app.ui.FileListScreen
+import com.provodnik.app.ui.SectionsScreen
 
 /**
- * Точка входа приложения. На этапе 0 показывает заглушку,
- * чтобы проверить: Gradle-каркас, Compose и сборку APK в CI.
+ * Точка входа приложения.
+ *
+ * Навигация — через состояние (без navigation-compose):
+ * null    → главный экран «Разделы» (SectionsScreen);
+ * Section → список файлов выбранного раздела (FileListScreen).
+ * rememberSaveable сохраняет выбранный раздел при повороте экрана.
  */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,26 +31,34 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    PlaceholderScreen()
+                Surface {
+                    AppRoot()
                 }
             }
         }
     }
 }
 
-/** Временная заглушка — заменим на экран «Разделы» на этапе 3. */
+/**
+ * Корневой экран: переключает главный экран и список раздела.
+ */
 @Composable
-private fun PlaceholderScreen() {
-    // Box растягиваем на весь экран и центрируем содержимое:
-    // телефон, планшет, обе ориентации
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = "Проводник — каркас проекта готов",
-            style = MaterialTheme.typography.headlineSmall
+private fun AppRoot() {
+    val context = LocalContext.current
+    // null → показываем разделы; иначе — файлы выбранного раздела.
+    var openSection by rememberSaveable { mutableStateOf<Section?>(null) }
+
+    val section = openSection
+    if (section == null) {
+        SectionsScreen(
+            context = context,
+            onSectionClick = { openSection = it }
+        )
+    } else {
+        FileListScreen(
+            context = context,
+            section = section,
+            onBack = { openSection = null }
         )
     }
 }
