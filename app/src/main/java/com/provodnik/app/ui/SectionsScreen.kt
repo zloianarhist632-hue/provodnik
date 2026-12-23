@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -42,6 +43,9 @@ import com.provodnik.app.data.Section
  * поэтому под названием раздела сначала показывается маленький индикатор,
  * а потом — точное число файлов. Клик по разделу вызывает onSectionClick.
  */
+// TopAppBar пока помечен как экспериментальный API Material 3 —
+// без этой пометки компилятор считает предупреждение ошибкой.
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SectionsScreen(
     context: Context,

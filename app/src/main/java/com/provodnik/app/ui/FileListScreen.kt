@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,6 +44,9 @@ import com.provodnik.app.data.Section
  * Android сам предложит приложения, умеющие работать с этим типом файла
  * (галерея, плеер, просмотрщик PDF и т.д.).
  */
+// TopAppBar пока помечен как экспериментальный API Material 3 —
+// без этой пометки компилятор считает предупреждение ошибкой.
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FileListScreen(
     context: Context,
