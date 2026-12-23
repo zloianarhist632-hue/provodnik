@@ -7,3 +7,7 @@ build/
 captures/
 .externalNativeBuild/
 .cxx/
+# Локальные логи CI
+_ci_logs/
+_ci_logs.zip
+_fetch_logs.ps1

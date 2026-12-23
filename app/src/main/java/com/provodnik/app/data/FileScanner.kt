@@ -119,14 +119,14 @@ object FileScanner {
         MediaStore.MediaColumns.MIME_TYPE,
         MediaStore.MediaColumns.SIZE,
         MediaStore.MediaColumns.DATE_MODIFIED
-    ) + arrayOf(MediaStore.File.IS_DOCUMENT)
+    ) + arrayOf(MediaStore.Files.FileColumns.IS_DOCUMENT)
 
     /**
      * Фильтр для документов: IS_DOCUMENT = 1.
      * Отдельный метод, потому что selection передаётся в query отдельно от столбцов.
      */
     fun documentsSelection(): String? =
-        "${MediaStore.File.IS_DOCUMENT} = 1"
+        "${MediaStore.Files.FileColumns.IS_DOCUMENT} = 1"
 
     /**
      * Фильтр для аудио: убираем системные звуки и пустые записи (длительность 0).
