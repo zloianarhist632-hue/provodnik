@@ -110,8 +110,8 @@ object FileScanner {
     )
 
     /**
-     * Для документов: только файлы (не папки и не «мусор» типа .nomedia).
-     * IS_DOCUMENT = 1 — точный признак файла документа.
+     * Столбцы для документов: те же стандартные колонки MediaStore,
+     * что и для остальных разделов (никаких специфичных констант).
      */
     private fun documentColumns() = arrayOf(
         MediaStore.MediaColumns._ID,
@@ -119,14 +119,36 @@ object FileScanner {
         MediaStore.MediaColumns.MIME_TYPE,
         MediaStore.MediaColumns.SIZE,
         MediaStore.MediaColumns.DATE_MODIFIED
-    ) + arrayOf(MediaStore.MediaColumns.IS_DOCUMENT)
+    )
 
     /**
-     * Фильтр для документов: IS_DOCUMENT = 1.
-     * Отдельный метод, потому что selection передаётся в query отдельно от столбцов.
+     * Расширения файлов, которые считаем документами (плюс архивы и APK —
+     * на время, пока для них нет отдельных разделов).
      */
-    fun documentsSelection(): String? =
-        "${MediaStore.MediaColumns.IS_DOCUMENT} = 1"
+    private val DOCUMENT_EXTENSIONS = listOf(
+        "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx",
+        "txt", "rtf", "csv", "odt", "ods", "odp",
+        "zip", "rar", "7z", "apk"
+    )
+
+    /**
+     * Фильтр для документов через стандартные колонки MediaStore.Files.FileColumns:
+     *  - MIME_TYPE задан и это «application/…» или «text/…» (документы, архивы, APK);
+     *  - ИЛИ имя файла заканчивается на известное расширение документа.
+     * Так отсеиваются папки, .nomedia и прочий системный «мусор» без IS_DOCUMENT.
+     */
+    fun documentsSelection(): String {
+        val mime = MediaStore.Files.FileColumns.MIME_TYPE
+        val name = MediaStore.Files.FileColumns.DISPLAY_NAME
+
+        // Условия по расширениям: DISPLAY_NAME LIKE '%.pdf' OR ...
+        val extConditions = DOCUMENT_EXTENSIONS.joinToString(" OR ") {
+            "$name LIKE '%.$it'"
+        }
+
+        return "($mime IS NOT NULL AND ($mime LIKE 'application/%' OR $mime LIKE 'text/%'))" +
+            " OR ($extConditions)"
+    }
 
     /**
      * Фильтр для аудио: убираем системные звуки и пустые записи (длительность 0).
